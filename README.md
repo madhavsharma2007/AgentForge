@@ -15,7 +15,7 @@
   <img src="https://img.shields.io/badge/Tailwind_CSS-UI-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
 </p>
 
-[Features](#-what-makes-agentforge-different) • [Architecture](#-how-it-works) • [Channels](#-deploy-anywhere) • [Quick Start](#-quick-start) • [PRD](./docs/PRD.md) • [HLD](./docs/HLD.md) • [LLD](./docs/LLD.md) • [Setup Guide](./SETUP.md)
+[Features](#-what-makes-agentforge-different) • [Architecture](#-how-it-works) • [Channels](#-deploy-anywhere) • [Quick Start](#-quick-start) • [PRD](./PRD.md) • [HLD](./HLD.md) • [LLD](./LLD.md) • [Setup Guide](./SETUP.md)
 
 </div>
 
@@ -136,9 +136,9 @@ Open **http://localhost:3000** to launch AgentForge.
 
 ## 📖 Project Documentation
 
-- 📋 **[PRD.md](./docs/PRD.md)** — Product Requirements Document (personas, functional requirements A–J, NFRs, KPIs, roadmap).
-- 🏗️ **[HLD.md](./docs/HLD.md)** — High-Level Design (context, layered architecture, hero layering, ER diagram, core flows, security).
-- ⚙️ **[LLD.md](./docs/LLD.md)** — Low-Level Design (schema reference, all 39 API contracts, WebGL shader engine, RAG & guardrail algorithms).
+- 📋 **[PRD.md](./PRD.md)** — Product Requirements Document (personas, functional requirements A–J, NFRs, KPIs, roadmap).
+- 🏗️ **[HLD.md](./HLD.md)** — High-Level Design (context, layered architecture, hero layering, ER diagram, core flows, security).
+- ⚙️ **[LLD.md](./LLD.md)** — Low-Level Design (schema reference, all 39 API contracts, WebGL shader engine, RAG & guardrail algorithms).
 - 🔑 **[SETUP.md](./SETUP.md)** — Step-by-step manual guide for Firebase, Supabase SQL migrations, Gemini API, Telegram, Email, and Vercel deployment.
 - 🧭 **[ASSUMPTIONS.md](./ASSUMPTIONS.md)** — Key architectural choices and security decisions.
 - ✅ **[PROGRESS.md](./PROGRESS.md)** — Complete phase-by-phase build log and verification summary.
