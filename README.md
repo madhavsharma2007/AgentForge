@@ -15,7 +15,7 @@
   <img src="https://img.shields.io/badge/Tailwind_CSS-UI-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
 </p>
 
-[Features](#-what-makes-agentforge-different) • [Architecture](#-how-it-works) • [Channels](#-deploy-anywhere) • [Quick Start](#-quick-start) • [Security](#-security--guardrails) • [Setup Guide](./SETUP.md)
+[Features](#-what-makes-agentforge-different) • [Architecture](#-how-it-works) • [Channels](#-deploy-anywhere) • [Quick Start](#-quick-start) • [PRD](./docs/PRD.md) • [HLD](./docs/HLD.md) • [LLD](./docs/LLD.md) • [Setup Guide](./SETUP.md)
 
 </div>
 
@@ -44,6 +44,7 @@ Most "chat with your docs" starters stop at a toy textarea. **AgentForge** is bu
 | ⏰ **Business Hours Mode** | Set timezone, active days, and working hours. Outside those hours, visitors automatically see your offline message and contact form. |
 | 📊 **Analytics & Self-Healing FAQs** | Total chats, messages, daily usage & language split charts (`recharts`), feedback score, average response time, top questions, searchable **conversation logs + CSV export**, and **Unanswered Questions → Add to FAQ**. |
 | 🏪 **Agent Marketplace** | Publish your agent blueprint (prompt, avatar, theme — **never private documents or leads**), browse community listings, preview prompts, and clone into your workspace. |
+| **🌌 Interactive ParticleAgent Hero** | Plain-WebGL faceless particle bust layered in front of giant **`AGENT FORGE`** typography with cursor tracking and 12 live states (Idle, Listening, Thinking, Voice, Research, Review, Analyse, Reading, Speaking, Streaming, Error, Asleep). |
 | 👥 **Teams & Workspaces** | Multi-workspace switcher, email invites, and server-enforced RBAC roles: `Owner`, `Admin`, `Editor`, `Viewer`. |
 
 ---
@@ -135,16 +136,21 @@ Open **http://localhost:3000** to launch AgentForge.
 
 ## 📖 Project Documentation
 
+- 📋 **[PRD.md](./docs/PRD.md)** — Product Requirements Document (personas, functional requirements A–J, NFRs, KPIs, roadmap).
+- 🏗️ **[HLD.md](./docs/HLD.md)** — High-Level Design (context, layered architecture, hero layering, ER diagram, core flows, security).
+- ⚙️ **[LLD.md](./docs/LLD.md)** — Low-Level Design (schema reference, all 39 API contracts, WebGL shader engine, RAG & guardrail algorithms).
 - 🔑 **[SETUP.md](./SETUP.md)** — Step-by-step manual guide for Firebase, Supabase SQL migrations, Gemini API, Telegram, Email, and Vercel deployment.
 - 🧭 **[ASSUMPTIONS.md](./ASSUMPTIONS.md)** — Key architectural choices and security decisions.
 - ✅ **[PROGRESS.md](./PROGRESS.md)** — Complete phase-by-phase build log and verification summary.
-- ⚙️ **[.env.example](./.env.example)** — All environment variables explained.
+- 🔐 **[.env.example](./.env.example)** — All environment variables explained.
 
 ---
 
 <div align="center">
 
-**Built with precision using Next.js 14 • Firebase • Supabase pgvector • Google Gemini**
+**Built with precision using Next.js 14 • Firebase • Supabase pgvector • Google Gemini • WebGL**
+
+**Designed by Madhav Sharma**
 
 *Star ⭐ the repo if you're forging your own AI agents!*
 

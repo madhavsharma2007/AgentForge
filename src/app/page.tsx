@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { AGENT_TEMPLATES } from "@/lib/templates";
 import { AgentAvatar } from "@/components/agent-avatar";
+import { ParticleAgentHero } from "@/components/particle-agent-hero";
 
 const FEATURES = [
   {
@@ -90,55 +91,24 @@ export default function LandingPage() {
         </div>
       </header>
 
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-grid-pattern border-b">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-background pointer-events-none" />
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-28 text-center space-y-8">
-          <div className="inline-flex items-center gap-2 rounded-full border bg-background/90 px-4 py-1.5 text-xs font-medium shadow-sm">
-            <Sparkles className="h-3.5 w-3.5 text-primary" />
-            Powered by Google Gemini, pgvector RAG &amp; Firebase Auth
-          </div>
+      {/* Hero — Interactive Particle Agent start page with "AGENT FORGE" behind the animation */}
+      <ParticleAgentHero />
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] max-w-4xl mx-auto">
-            Build, train &amp; deploy custom{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-violet-500 to-sky-500">
-              AI agents
-            </span>{" "}
-            for your business in minutes
-          </h1>
-
-          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Describe your business to Master AI, upload PDFs or website URLs, customize
-            the theme, and ship everywhere — website widget, public link, or Telegram —
-            with full citations, lead capture, and human handoff.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <Button asChild size="lg">
-              <Link href="/signup">
-                Start Building Free
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" size="lg">
-              <Link href="/dashboard">Open Dashboard</Link>
-            </Button>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground pt-4">
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Source citations
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> English, Hindi &amp; Hinglish
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Lead capture &amp; CSV export
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Shadow DOM widget
-            </span>
-          </div>
+      {/* Highlights strip */}
+      <section className="border-b bg-muted/30">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs sm:text-sm text-muted-foreground">
+          <span className="flex items-center gap-1.5">
+            <CheckCircle2 className="h-4 w-4 text-emerald-500" /> Source citations
+          </span>
+          <span className="flex items-center gap-1.5">
+            <CheckCircle2 className="h-4 w-4 text-emerald-500" /> English, Hindi &amp; Hinglish
+          </span>
+          <span className="flex items-center gap-1.5">
+            <CheckCircle2 className="h-4 w-4 text-emerald-500" /> Lead capture &amp; CSV export
+          </span>
+          <span className="flex items-center gap-1.5">
+            <CheckCircle2 className="h-4 w-4 text-emerald-500" /> Shadow DOM widget
+          </span>
         </div>
       </section>
 
@@ -306,6 +276,9 @@ export default function LandingPage() {
             <Sparkles className="h-4 w-4 text-primary" />
             AgentForge
           </div>
+          <p className="font-medium text-foreground/80">
+            Designed by Madhav Sharma
+          </p>
           <p>Next.js App Router • Firebase Auth • Supabase pgvector • Google Gemini</p>
         </div>
       </footer>
