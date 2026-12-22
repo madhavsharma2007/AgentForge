@@ -9,13 +9,14 @@ import {
   type ParticleAgentState,
 } from "@/components/ui/particle-agent";
 import { Button } from "@/components/ui/button";
+import { NavigationMenu4 } from "@/components/ui/navigation-menu-4";
 
 export function ParticleAgentHero() {
   const [state, setState] = useState<ParticleAgentState>("idle");
   const activeState = PARTICLE_AGENT_STATES.find((item) => item.id === state);
 
   return (
-    <section className="relative flex min-h-[calc(100vh-4rem)] w-full flex-col items-center justify-between overflow-hidden bg-black px-4 pb-8 pt-10 text-white">
+    <section className="relative flex min-h-[calc(100vh-4rem)] w-full flex-col items-center justify-between overflow-x-clip bg-black px-4 pb-8 pt-10 text-white">
       {/* Subtle ambient glow behind the wordmark */}
       <div
         aria-hidden
@@ -77,30 +78,10 @@ export function ParticleAgentHero() {
         </div>
 
         <div className="flex flex-col items-center gap-2 pt-2">
-          <div
-            role="radiogroup"
-            aria-label="Agent state"
-            className="flex max-w-full flex-wrap justify-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 backdrop-blur-md"
-          >
-            {PARTICLE_AGENT_STATES.map((item) => (
-              <button
-                key={item.id}
-                id={`state-${item.id}`}
-                type="button"
-                role="radio"
-                aria-checked={state === item.id}
-                title={item.note}
-                onClick={() => setState(item.id)}
-                className={`rounded-xl px-3 py-1.5 text-xs transition-colors ${
-                  state === item.id
-                    ? "bg-white/15 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.2)]"
-                    : "text-white/55 hover:text-white"
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
+          <NavigationMenu4
+            activeState={state}
+            onSelectState={setState}
+          />
           {activeState && (
             <p className="text-center text-xs text-white/50">
               {activeState.note}
