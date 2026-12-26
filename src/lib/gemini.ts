@@ -1,5 +1,7 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { GoogleGenerativeAI, type EmbedContentRequest } from "@google/generative-ai";
 import { ConfigError } from "./config";
+
+export const EMBEDDING_DIMENSIONS = 768;
 
 function getGeminiClient() {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
@@ -10,22 +12,31 @@ function getGeminiClient() {
 }
 
 export function getChatModelName(): string {
-  return process.env.GEMINI_CHAT_MODEL?.trim() || "gemini-2.0-flash";
+  return process.env.GEMINI_CHAT_MODEL?.trim() || "gemini-3.8-flash";
 }
 
 export function getEmbeddingModelName(): string {
-  return process.env.GEMINI_EMBEDDING_MODEL?.trim() || "text-embedding-004";
+  return process.env.GEMINI_EMBEDDING_MODEL?.trim() || "gemini-embedding-001";
+}
+
+function normalizeVector(values: number[]): number[] {
+  const norm = Math.sqrt(values.reduce((sum, v) => sum + v * v, 0));
+  return norm > 0 ? values.map((v) => v / norm) : values;
 }
 
 export async function embedText(text: string): Promise<number[]> {
   const client = getGeminiClient();
   const model = client.getGenerativeModel({ model: getEmbeddingModelName() });
-  const result = await model.embedContent(text.slice(0, 8000));
+  const request: EmbedContentRequest & { outputDimensionality: number } = {
+    content: { role: "user", parts: [{ text: text.slice(0, 8000) }] },
+    outputDimensionality: EMBEDDING_DIMENSIONS,
+  };
+  const result = await model.embedContent(request);
   const values = result.embedding?.values;
   if (!values || values.length === 0) {
     throw new Error("Gemini returned an empty embedding vector.");
   }
-  return values;
+  return normalizeVector(values);
 }
 
 export async function embedBatch(texts: string[]): Promise<number[][]> {

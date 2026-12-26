@@ -58,9 +58,9 @@ export default function LandingPage() {
     <div className="min-h-screen flex flex-col bg-background">
       {/* Navbar */}
       <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-2 font-bold text-lg">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+          <Link href="/" className="flex shrink-0 items-center gap-1.5 sm:gap-2 font-bold text-base sm:text-lg whitespace-nowrap">
+            <span className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
               <Sparkles className="h-4 w-4" />
             </span>
             AgentForge
@@ -76,15 +76,15 @@ export default function LandingPage() {
               Templates
             </a>
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <ThemeToggle />
-            <Button asChild variant="ghost" size="sm">
+            <Button asChild variant="ghost" size="sm" className="px-2 sm:px-3">
               <Link href="/login">Sign in</Link>
             </Button>
-            <Button asChild size="sm">
+            <Button asChild size="sm" className="px-2.5 sm:px-3">
               <Link href="/signup">
                 Get Started
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="hidden sm:block h-3.5 w-3.5" />
               </Link>
             </Button>
           </div>
