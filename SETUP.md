@@ -47,8 +47,8 @@ Follow these numbered steps to connect your real credentials and launch AgentFor
 2. Add it to `.env.local`:
    - `GEMINI_API_KEY=your_key_here`
    - Optional overrides:
-     - `GEMINI_CHAT_MODEL=gemini-2.0-flash`
-     - `GEMINI_EMBEDDING_MODEL=text-embedding-004`
+     - `GEMINI_CHAT_MODEL=gemini-3.8-flash`
+     - `GEMINI_EMBEDDING_MODEL=gemini-embedding-001`
 
 ---
 
