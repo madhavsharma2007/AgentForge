@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 import { verifyFirebaseToken } from "./firebase-admin";
-import { getSupabaseAdmin } from "./supabase-admin";
+import { formatSupabaseError, getSupabaseAdmin } from "./supabase-admin";
 import { HttpError } from "./config";
 import type { Role } from "@/types";
 
@@ -48,7 +48,7 @@ export async function requireAuth(req: NextRequest): Promise<AuthenticatedContex
   const db = getSupabaseAdmin();
 
   // Upsert user row
-  await db.from("users").upsert(
+  const { error: userErr } = await db.from("users").upsert(
     {
       id: decoded.uid,
       email,
@@ -57,13 +57,22 @@ export async function requireAuth(req: NextRequest): Promise<AuthenticatedContex
     },
     { onConflict: "id" }
   );
+  if (userErr) {
+    throw new HttpError(
+      500,
+      formatSupabaseError(userErr, "Failed to sync user profile with Supabase.")
+    );
+  }
 
   // Auto-claim any pending invites for this email
-  await db
+  const { error: inviteErr } = await db
     .from("workspace_members")
     .update({ user_id: decoded.uid, status: "active" })
     .eq("email", email)
     .eq("status", "invited");
+  if (inviteErr) {
+    console.warn("[auth] Failed to claim pending workspace invites:", inviteErr.message);
+  }
 
   return {
     uid: decoded.uid,
@@ -76,13 +85,20 @@ export async function requireAuth(req: NextRequest): Promise<AuthenticatedContex
 export async function ensureDefaultWorkspace(user: AuthenticatedContext): Promise<string> {
   const db = getSupabaseAdmin();
 
-  const { data: memberships } = await db
+  const { data: memberships, error: memErr } = await db
     .from("workspace_members")
     .select("workspace_id")
     .eq("user_id", user.uid)
     .eq("status", "active")
     .order("created_at", { ascending: true })
     .limit(1);
+
+  if (memErr) {
+    throw new HttpError(
+      500,
+      formatSupabaseError(memErr, "Failed to load workspace memberships.")
+    );
+  }
 
   if (memberships && memberships.length > 0) {
     return memberships[0].workspace_id;
@@ -96,16 +112,25 @@ export async function ensureDefaultWorkspace(user: AuthenticatedContext): Promis
     .single();
 
   if (wsErr || !ws) {
-    throw new HttpError(500, wsErr?.message || "Failed to create default workspace");
+    throw new HttpError(
+      500,
+      formatSupabaseError(wsErr, "Failed to create default workspace")
+    );
   }
 
-  await db.from("workspace_members").insert({
+  const { error: memberErr } = await db.from("workspace_members").insert({
     workspace_id: ws.id,
     user_id: user.uid,
     email: user.email,
     role: "owner",
     status: "active",
   });
+  if (memberErr) {
+    throw new HttpError(
+      500,
+      formatSupabaseError(memberErr, "Failed to add owner to default workspace.")
+    );
+  }
 
   return ws.id;
 }
@@ -129,7 +154,10 @@ export async function requireWorkspaceAccess(
     .maybeSingle();
 
   if (error) {
-    throw new HttpError(500, error.message);
+    throw new HttpError(
+      500,
+      formatSupabaseError(error, "Failed to verify workspace access.")
+    );
   }
   if (!member) {
     throw new HttpError(403, "You do not have access to this workspace.");
@@ -160,7 +188,12 @@ export async function requireAgentAccess(
     .eq("id", agentId)
     .maybeSingle();
 
-  if (error) throw new HttpError(500, error.message);
+  if (error) {
+    throw new HttpError(
+      500,
+      formatSupabaseError(error, "Failed to load agent.")
+    );
+  }
   if (!agent) throw new HttpError(404, "Agent not found.");
 
   const { data: member } = await db
