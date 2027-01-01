@@ -67,6 +67,8 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
       const e = err as { code?: string; message?: string; missing?: string[] };
       if (e.code === "MISSING_CONFIG") {
         setConfigError({ message: e.message || "Missing config", missing: e.missing });
+      } else if (e.message) {
+        setConfigError({ message: e.message });
       }
     } finally {
       setLoading(false);

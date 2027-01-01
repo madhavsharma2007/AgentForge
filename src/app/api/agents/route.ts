@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { requireWorkspaceAccess } from "@/lib/auth-server";
-import { getSupabaseAdmin } from "@/lib/supabase-admin";
+import { formatSupabaseError, getSupabaseAdmin } from "@/lib/supabase-admin";
 import { handleApiError, HttpError } from "@/lib/config";
 import {
   DEFAULT_BUSINESS_HOURS,
@@ -47,7 +47,9 @@ export async function GET(req: NextRequest) {
       .eq("workspace_id", workspaceId)
       .order("updated_at", { ascending: false });
 
-    if (error) throw new HttpError(500, error.message);
+    if (error) {
+      throw new HttpError(500, formatSupabaseError(error, "Failed to list agents."));
+    }
 
     const enriched = await Promise.all(
       (agents || []).map(async (agent) => {
@@ -115,7 +117,12 @@ export async function POST(req: NextRequest) {
       .select("*")
       .single();
 
-    if (error || !agent) throw new HttpError(500, error?.message || "Failed to create agent");
+    if (error || !agent) {
+      throw new HttpError(
+        500,
+        formatSupabaseError(error, "Failed to create agent")
+      );
+    }
 
     // Create initial prompt version (v1)
     await db.from("agent_prompt_versions").insert({

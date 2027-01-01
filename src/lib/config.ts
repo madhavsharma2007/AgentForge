@@ -91,8 +91,14 @@ export function handleApiError(err: unknown) {
       { status: 503 }
     );
   }
-  const message =
+  const rawMessage =
     err instanceof Error ? err.message : "An unexpected server error occurred";
+  const lower = rawMessage.toLowerCase();
+  const causeCode = (err as { cause?: { code?: string } })?.cause?.code;
+  const message =
+    lower.includes("fetch failed") && !lower.includes("supabase") && !lower.includes("gemini")
+      ? `Upstream network request failed${causeCode ? ` (${causeCode})` : ""}. Check that Supabase is not paused and all service URLs in Vercel are valid.`
+      : rawMessage;
   const status = (err as { status?: number })?.status || 500;
   if (status >= 500) {
     console.error("[API Error]", err);

@@ -326,42 +326,51 @@ export async function runAgentChatSSE(opts: {
 
         let fullText = "";
         let markerDetected = false;
+        let markerDecided = false;
         let buffer = "";
 
         for await (const chunk of stream) {
-          fullText += chunk;
-          if (!markerDetected && fullText.length < NO_CONTEXT_MARKER.length + 4) {
+          if (!markerDecided) {
             buffer += chunk;
-            continue;
-          }
-          if (buffer) {
-            if (fullText.trimStart().startsWith(NO_CONTEXT_MARKER)) {
-              markerDetected = true;
-              const cleaned = fullText
-                .trimStart()
-                .slice(NO_CONTEXT_MARKER.length)
-                .trimStart();
-              fullText = cleaned;
-              if (cleaned) sendEvent(controller, "token", { text: cleaned });
-            } else {
-              sendEvent(controller, "token", { text: buffer + chunk });
+            const trimmed = buffer.trimStart();
+            if (!trimmed) {
+              continue;
             }
+            if (trimmed.startsWith(NO_CONTEXT_MARKER)) {
+              markerDecided = true;
+              markerDetected = true;
+              const cleaned = trimmed.slice(NO_CONTEXT_MARKER.length).trimStart();
+              fullText = cleaned;
+              buffer = "";
+              if (cleaned) sendEvent(controller, "token", { text: cleaned });
+              continue;
+            }
+            if (
+              trimmed.length < NO_CONTEXT_MARKER.length &&
+              NO_CONTEXT_MARKER.startsWith(trimmed)
+            ) {
+              // Could still be a partial prefix of NO_CONTEXT_MARKER; wait for more text
+              continue;
+            }
+            markerDecided = true;
+            fullText += buffer;
+            sendEvent(controller, "token", { text: buffer });
             buffer = "";
           } else {
+            fullText += chunk;
             sendEvent(controller, "token", { text: chunk });
           }
         }
 
         if (buffer) {
-          if (buffer.trimStart().startsWith(NO_CONTEXT_MARKER)) {
+          const trimmed = buffer.trimStart();
+          if (!markerDecided && trimmed.startsWith(NO_CONTEXT_MARKER)) {
             markerDetected = true;
-            const cleaned = buffer
-              .trimStart()
-              .slice(NO_CONTEXT_MARKER.length)
-              .trimStart();
+            const cleaned = trimmed.slice(NO_CONTEXT_MARKER.length).trimStart();
             fullText = cleaned || fallbackReplyByLang[language];
             sendEvent(controller, "token", { text: fullText });
           } else {
+            fullText += buffer;
             sendEvent(controller, "token", { text: buffer });
           }
         }

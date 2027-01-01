@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { requireAuth, ensureDefaultWorkspace } from "@/lib/auth-server";
-import { getSupabaseAdmin } from "@/lib/supabase-admin";
+import { formatSupabaseError, getSupabaseAdmin } from "@/lib/supabase-admin";
 import { handleApiError, HttpError } from "@/lib/config";
 
 export const dynamic = "force-dynamic";
@@ -23,7 +23,12 @@ export async function GET(req: NextRequest) {
       .eq("status", "active")
       .order("created_at", { ascending: true });
 
-    if (error) throw new HttpError(500, error.message);
+    if (error) {
+      throw new HttpError(
+        500,
+        formatSupabaseError(error, "Failed to load workspaces.")
+      );
+    }
 
     const workspaces = (data || [])
       .filter((row) => row.workspaces)
@@ -50,7 +55,12 @@ export async function POST(req: NextRequest) {
       .select("*")
       .single();
 
-    if (error || !ws) throw new HttpError(500, error?.message || "Failed to create workspace");
+    if (error || !ws) {
+      throw new HttpError(
+        500,
+        formatSupabaseError(error, "Failed to create workspace")
+      );
+    }
 
     await db.from("workspace_members").insert({
       workspace_id: ws.id,
